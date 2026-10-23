@@ -306,6 +306,8 @@
 	   	vscjava.vscode-java-pack
 	   	oracle.oracle-java
 	   	redhat.java
+	   	ms-python.vscode-python-envs
+	   	ms-toolsai.jupyter
 	  ];
 	};
 
@@ -453,6 +455,10 @@
     sxiv
     ghostscript
     sc-im
+    lazygit
+    blender
+    gnumake
+    file
     # protonplus
     # lutris
    ];

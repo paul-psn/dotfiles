@@ -144,26 +144,26 @@
         { mime = "application/eps"; run = "mediainfo" ;}
       ];
 		  opener={
-		    edit=[{run = ''hx "$@"''; block=true; desc= "Helix";}];
+		    edit=[{run = ''hx %s''; block=true; desc= "Helix";}];
         view=[{run = ''sxiv "$@"''; oprhan=true; desc = "Sxiv";}];
-        view-pdf=[{run = ''sioyek "$@"''; orphan=true; desc="Sioyek";}
-                  {run = ''zathura "$@"''; orphan=true; desc="Zathura";}
+        view-pdf=[{run = ''zathura "$@"''; orphan=true; desc="Zathura";}
+                  {run = ''sioyek "$@"''; orphan=true; desc="Sioyek";}
                   {run = ''mupdf "$@"''; oprhan=true; desc = "MuPDF";}];
 		    play=[{run = ''mpv "$@"''; orphan=true; desc= "MPV";}];
 		    edit-doc=[{run=''libreoffice "$@"''; orphan=true; desc = "LibreOffice";}];
 		    play-audio=[{run = ''strawberry "$@"''; orphan=true; desc = "Strawberry";}];
 		    open-vscode=[{run = ''code "$@"'';  orphan=true; desc="VS Code";}];
-		    unzip=[{run=''7z x -aou "$@"''; desc="7zip";}];
+		    unzip=[{run=''7z x "$1" -aos -o"''${1%.*}"''; desc="7zip";}];
 		    picard=[{run=''picard "$@"''; desc="Picard";}];
 		    open-shell=[{run=''nix shell "$@"''; block=true;desc="Open Shell";}];
 		    obsidian=[{run=''obsidian "$@"''; orphan=true; desc="Obsidian";}];
       };
 		  open={
   		  rules=[
-  		    { url = "*.pdf"; use=["view-pdf"];}
+  		    { url = "*.{pdf,epub}"; use=["view-pdf"];}
   		    { url = "*.md"; use=["obsidian" "edit"];}
   		    { mime = "application/vnd.*"; use="edit-doc";}
-  		    { url =  "*.{doc,docx,odt,pptx,ppt,odf,xls,xlsx,ods}"; use="edit-doc";}
+  		    { url =  "*.{doc,docx,odt,pptx,ppt,odf,xls,xlsx,ods,odp}"; use="edit-doc";}
   		    { mime = "video/*"; use="play";}
   		    { mime = "image/*"; use="view";}
   		    { mime = "audio/*"; use=["play-audio" "picard"];}
